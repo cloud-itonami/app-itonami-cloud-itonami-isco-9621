@@ -1,22 +1,16 @@
-export {
-  adoptAdvisorRecommendation,
-  approveGovernanceDecision,
-  assignCrewToRoute,
-  dispatchPackage,
-  validatePhysicalMeasurement,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CrewMember,
-  DeliveryPackage,
-  DeliveryRoute,
-  GovernanceRecord,
-  LogisticsAdvisor,
-  PhysicalMeasurement,
+  RepositoryAnchor,
+  Isco9621ConceptNode,
+  Isco9621CrosswalkEdge,
+  Isco9621Receipt,
+  Isco9621SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
