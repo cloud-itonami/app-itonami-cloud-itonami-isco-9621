@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeliveryRoute } from './DeliveryRoute.js';
-import type { PhysicalMeasurement } from './PhysicalMeasurement.js';
+import type { Isco9621ConceptNode } from './Isco9621ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeliveryPackage {
+export namespace Isco9621CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentStatus'
-    | 'deliveryPriority'
-    | 'dispatchedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPerishable'
-    | 'measurementId'
-    | 'packageId'
-    | 'packageWeightKg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly carriedPackages: DeliveryRoute.ObjectSet;
-    readonly measuredPackage: $SingleLinkAccessor<PhysicalMeasurement>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9621ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +58,9 @@ export namespace DeliveryPackage {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentStatus'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly currentStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeliveryPriority'
-     */
-    readonly deliveryPriority: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace DeliveryPackage {
     /**
      *   property status: active
      *
-     *   display name: 'IsPerishable'
+     *   display name: 'MappingRelation'
      */
-    readonly isPerishable: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackageId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly packageId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PackageWeightKg'
+     *   display name: 'TargetConceptCode'
      */
-    readonly packageWeightKg: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace DeliveryPackage {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeliveryPackage, DeliveryPackage.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9621CrosswalkEdge, Isco9621CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliveryPackage.Props = keyof DeliveryPackage.Props,
-  > = $Osdk.Instance<DeliveryPackage, OPTIONS, K>;
+    K extends keyof Isco9621CrosswalkEdge.Props = keyof Isco9621CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9621CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeliveryPackage.Props = keyof DeliveryPackage.Props,
+    K extends keyof Isco9621CrosswalkEdge.Props = keyof Isco9621CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeliveryPackage extends $ObjectTypeDefinition {
+export interface Isco9621CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeliveryPackage';
-  primaryKeyApiName: 'packageId';
+  apiName: 'Isco9621CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeliveryPackage.ObjectSet;
-    props: DeliveryPackage.Props;
-    linksType: DeliveryPackage.Links;
-    strictProps: DeliveryPackage.StrictProps;
-    requiredProps: 'packageId';
-    apiName: 'DeliveryPackage';
-    description: 'A package or luggage item tracked through the delivery pipeline.';
-    displayName: 'Delivery Package';
+    objectSet: Isco9621CrosswalkEdge.ObjectSet;
+    props: Isco9621CrosswalkEdge.Props;
+    linksType: Isco9621CrosswalkEdge.Links;
+    strictProps: Isco9621CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9621CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9621 concepts to external registries.';
+    displayName: 'ISCO-9621 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface DeliveryPackage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      carriedPackages: $ObjectMetadata.Link<DeliveryRoute, true>;
-      measuredPackage: $ObjectMetadata.Link<PhysicalMeasurement, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9621ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'packageId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +193,9 @@ export interface DeliveryPackage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentStatus'
+       *   display name: 'CrosswalkEdgeId'
        */
-      currentStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeliveryPriority'
-       */
-      deliveryPriority: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface DeliveryPackage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPerishable'
+       *   display name: 'MappingRelation'
        */
-      isPerishable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementId'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackageId'
+       *   display name: 'RepositoryAnchorId'
        */
-      packageId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PackageWeightKg'
+       *   display name: 'TargetConceptCode'
        */
-      packageWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface DeliveryPackage extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DeliveryPackage';
+    rid: 'ri.Isco9621CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'packageId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeliveryPackage = {
+export const Isco9621CrosswalkEdge = {
   type: 'object',
-  apiName: 'DeliveryPackage',
+  apiName: 'Isco9621CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'packageId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeliveryPackage',
+    rid: 'ri.Isco9621CrosswalkEdge',
   },
-} satisfies DeliveryPackage & { internalDoNotUseMetadata: { rid: string } } as DeliveryPackage;
+} satisfies Isco9621CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9621CrosswalkEdge;
